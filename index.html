@@ -473,7 +473,19 @@
               <div class="card-desc">${p.desc}</div>
               <select class="weight-select" id="w-${p.id}" onchange="updateCardPrice(${p.id})">
                 ${options}
-              </select>
+              </select>             <div style="margin-top:8px; background:#f9f7f2; padding:8px; border-radius:8px; border:1px dashed #8c5a32;">
+              <label style="font-size:12px; font-weight:bold; display:block; margin-bottom:4px;">أو طلب بمبلغ محدد (ل.س جديدة):</label>
+              <input
+                type="number"
+                id="customPrice-${p.id}"
+                min="50"
+                placeholder="أدخل المبلغ (أقل قيمة 50 ل.س جديدة)"
+                oninput="updateCustomWeight(${p.id})"
+                style="width:100%; padding:6px; border:1px solid #ccc; border-radius:6px; font-size:13px;"
+              />
+              <div id="customWeight-${p.id}" style="font-size:12px; color:#2f5d3a; margin-top:4px; font-weight:bold;"></div>
+            </div>
+            
               <div class="price-row">
                 <span class="price" id="price-${p.id}">${formatPrice(p.weights[0].price)}</span>
               </div>
@@ -488,10 +500,64 @@
       const p = products.find(x => x.id === id);
       const idx = document.getElementById(`w-${id}`).value;
       document.getElementById(`price-${id}`).textContent = formatPrice(p.weights[idx].price);
+    } function updateCustomWeight(id) {
+  const input = document.getElementById(`customPrice-${id}`);
+  const out = document.getElementById(`customWeight-${id}`);
+  const val = parseFloat(input.value);
+
+  if (!val) {
+    out.textContent = "";
+    return;
+  }
+  if (val < 50) {
+    out.style.color = "#c0392b";
+    out.textContent = "أقل قيمة للطلب المخصص هي 50 ل.س جديدة";
+    return;
+  }
+
+  const p = products.find(x => x.id === id);
+  const firstWeightGrams = parseFloat(p.weights[0].label) || 250;
+  const pricePerGram = p.weights[0].price / firstWeightGrams;
+  const estimatedGrams = Math.round(val / pricePerGram);
+
+  out.style.color = "#2f5d3a";
+  out.textContent = `الوزن التقريبي: حوالي ${estimatedGrams} غ`;
     }
+    
 
     function addToCart(id) {
-      const p = products.find(x => x.id === id);
+      const p = products.find(x => x.id === id);   const customInput = document.getElementById(`customPrice-${id}`);
+  const customVal = customInput ? parseFloat(customInput.value) : NaN;
+
+  if (customInput && customInput.value.trim() !== "") {
+    if (isNaN(customVal) || customVal < 50) {
+      alert("أقل قيمة للطلب المخصص هي 50 ل.س جديدة");
+      return;
+    }
+    const firstWeightGrams = parseFloat(p.weights[0].label) || 250;
+    const pricePerGram = p.weights[0].price / firstWeightGrams;
+    const estimatedGrams = Math.round(customVal / pricePerGram);
+    const customKey = `${id}-custom-${customVal}`;
+    const existingCustom = cart.find(item => item.key === customKey);
+
+    if (existingCustom) {
+      existingCustom.qty += 1;
+    } else {
+      cart.push({
+        key: customKey,
+        id: p.id,
+        name: p.name,
+        weight: `مبلغ مخصص (~${estimatedGrams}غ)`,
+        price: customVal,
+        qty: 1
+      });
+    }
+    customInput.value = "";
+    document.getElementById(`customWeight-${id}`).textContent = "";
+    updateCartUI();
+    return;
+  }
+      
       const idx = document.getElementById(`w-${id}`).value;
       const w = p.weights[idx];
       const key = `${id}-${w.label}`;
