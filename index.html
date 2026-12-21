@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر البشير | بهارات وأعشاب وبذور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2f5d3a;      /* أخضر زيتي أنيق */
+      --primary-dark: #23472b;
+      --accent: #8c5a32;       /* بني دافئ للبهارات */
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #666666;
+      --border: #e5e0d5;
+      --shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 95px; }
+
+    /* الهيدر */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 20px 16px 26px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    header h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    header p { font-size: 13.5px; opacity: 0.92; line-height: 1.5; }
+    .badge-info {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.16);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+
+    /* البحث */
+    .search-box { margin: 8px 0 14px; }
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      background: #fff;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+
+    /* أزرار الأقسام */
+    .section-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .section-title::before { content: ""; width: 4px; height: 18px; background: var(--accent); border-radius: 4px; }
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex: 0 0 auto;
+      padding: 8px 16px;
+      border-radius: 25px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* شبكة المنتجات */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-top {
+      height: 105px;
+      background: linear-gradient(135deg, #efe8dc, #e2d5c1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      position: relative;
+    }
+    .tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .card-desc { font-size: 11.5px; color: var(--muted); min-height: 30px; line-height: 1.4; }
+    .weight-select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      background: #faf9f6;
+      color: var(--text);
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2px;
+    }
+    .price { font-size: 14px; font-weight: 800; color: var(--primary); }
+    .add-btn {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .add-btn:active { transform: scale(0.98); }
+
+    /* الشريط السفلي */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+    }
+    .cart-summary { display: flex; flex-direction: column; }
+    .cart-summary .count { font-size: 12px; color: var(--muted); }
+    .cart-summary .total { font-size: 16px; font-weight: 800; color: var(--primary); }
+    .open-cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* نافذة السلة */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .close-btn {
+      background: #f0f0f0; border: none; width: 32px; height: 32px;
+      border-radius: 50%; font-size: 18px; cursor: pointer;
+    }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px dashed var(--border);
+    }
+    .item-info h4 { font-size: 14px; font-weight: 700; }
+    .item-info span { font-size: 12px; color: var(--muted); }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 8px;
+      border: 1px solid var(--border); background: #f8f8f8;
+      font-weight: 700; cursor: pointer;
+    }
+    .delivery-note {
+      background: #f6f4ef;
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--accent);
+      margin: 12px 0;
+      font-weight: 500;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 10px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 13.5px; outline: none;
+    }
+    .whatsapp-btn {
+      width: 100%;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .empty-msg { text-align: center; color: var(--muted); padding: 24px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>متجر البشير</h1>
+    <p>انتقاء وتعبئة أجود البهارات الكاملة والأعشاب الطبيعية والبذور</p>
+    <div class="badge-info">🚚 خدمة توصيل محلي (تُحدد الأجرة حسب المنطقة)</div>
+  </header>
+
+  <div class="container">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن بهار، عشبة، أو بذور..." />
+    </div>
+
+    <div class="section-title">أقسام المتجر</div>
+    <div class="categories" id="categories">
+      <button class="cat-btn active" data-cat="الكل">الكل</button>
+      <button class="cat-btn" data-cat="البهارات">البهارات</button>
+      <button class="cat-btn" data-cat="الأعشاب">الأعشاب</button>
+      <button class="cat-btn" data-cat="البذور">البذور</button>
+      <!-- عندما تضيف البن لاحقاً، يمكنك إلغاء التعليق عن الزر التالي: -->
+      <!-- <button class="cat-btn" data-cat="البن والقهوة">البن والقهوة</button> -->
+    </div>
+
+    <div class="grid" id="productsGrid"></div>
+  </div>
+
+  <!-- الشريط السفلي للسلة -->
+  <div class="bottom-bar">
+    <div class="cart-summary">
+      <span class="count" id="cartCount">السلة فارغة (0 منتجات)</span>
+      <span class="total" id="cartTotal">0 ل.س</span>
+    </div>
+    <button class="open-cart-btn" id="openCartBtn">عرض السلة والطلب</button>
+  </div>
+
+  <!-- نافذة السلة وإرسال الطلب -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>سلة المشتريات</h3>
+        <button class="close-btn" id="closeCartBtn">×</button>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div class="delivery-note">
+        ملاحظة: الأسعار بالليرة السورية (ل.س)، وأجرة التوصيل تُحدد حسب المنطقة عند تأكيد الطلب عبر واتساب.
+      </div>
+
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" id="customerName" placeholder="مثال: أحمد محمد" />
+      </div>
+      <div class="form-group">
+        <label>المنطقة / العنوان بالتفصيل</label>
+        <textarea id="customerAddress" rows="2" placeholder="اكتب اسم المنطقة أو الحي وأقرب علامة مميزة"></textarea>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800; margin:10px 0;">
+        <span>مجموع المنتجات:</span>
+        <span id="modalTotal" style="color:var(--primary);">0 ل.س</span>
+      </div>
+
+      <button class="whatsapp-btn" id="sendWhatsappBtn">إرسال الطلب عبر واتساب</button>
+    </div>
+  </div>
+
+  <script>
+    // رقم واتساب محل البشير (مع رمز الدولة +963 بدون أصفار)
+    const WHATSAPP_NUMBER = "963952841467";
+
+    // قائمة المنتجات (الأسعار افتراضية بالليرة السورية - يمكنك تعديلها بسهولة)
+    // weights: الوزن والسعر المقابل له
+    const products = [
+      {
+        id: 1, name: "هيل أخضر حب", cat: "البهارات", icon: "🌿", tag: "الأكثر طلباً",
+        desc: "حبوب هيل كاملة منتقاة بعناية ورائحة عطرية قوية.",
+        weights: [
+          { label: "100غ", price: 35000 },
+          { label: "250غ", price: 85000 },
+          { label: "500غ", price: 165000 }
+        ]
+      },
+      {
+        id: 2, name: "كمون حب بلدي", cat: "البهارات", icon: "🫙", tag: "",
+        desc: "كمون كامل غير مطحون، مثالي للطبخ اليومي.",
+        weights: [
+          { label: "100غ", price: 12000 },
+          { label: "250غ", price: 28000 },
+          { label: "500غ", price: 54000 }
+        ]
+      },
+      {
+        id: 3, name: "فلفل أسود حب", cat: "البهارات", icon: "⚫", tag: "الأكثر طلباً",
+        desc: "فلفل أسود كامل طازج وعالي الجودة.",
+        weights: [
+          { label: "100غ", price: 18000 },
+          { label: "250غ", price: 43000 },
+          { label: "500غ", price: 82000 }
+        ]
+      },
+      {
+        id: 4, name: "قرنفل (مسمار)", cat: "البهارات", icon: "✨", tag: "",
+        desc: "أعواد قرنفل كاملة ذات نكهة قوية.",
+        weights: [
+          { label: "100غ", price: 25000 },
+          { label: "250غ", price: 60000 }
+        ]
+      },
+      {
+        id: 5, name: "أعواد قرفة (دارسين)", cat: "البهارات", icon: "🪵", tag: "",
+        desc: "أعواد قرفة طبيعية مناسبة للطبخ والمشروبات.",
+        weights: [
+          { label: "100غ", price: 15000 },
+          { label: "250غ", price: 35000 }
+        ]
+      },
+      {
+        id: 6, name: "كركديه أحمر طبيعي", cat: "الأعشاب", icon: "🌺", tag: "الأكثر طلباً",
+        desc: "أزهار كركديه كاملة، منعشة للمشروبات الباردة والساخنة.",
+        weights: [
+          { label: "100غ", price: 14000 },
+          { label: "250غ", price: 33000 },
+          { label: "500غ", price: 62000 }
+        ]
+      },
+      {
+        id: 7, name: "زهورات شامية", cat: "الأعشاب", icon: "🍵", tag: "طازج",
+        desc: "خلطة أعشاب طبيعية منتقاة للاسترخاء والدفء.",
+        weights: [
+          { label: "100غ", price: 10000 },
+          { label: "250غ", price: 24000 }
+        ]
+      },
+      {
+        id: 8, name: "بابونج كامل", cat: "الأعشاب", icon: "🌼", tag: "",
+        desc: "زهور بابونج مجففة بعناية ونظافة عالية.",
+        weights: [
+          { label: "100غ", price: 13000 },
+          { label: "250غ", price: 30000 }
+        ]
+      },
+      {
+        id: 9, name: "بذور الشيا", cat: "البذور", icon: "🌾", tag: "الأكثر طلباً",
+        desc: "بذور شيا طبيعية غنية بالألياف وأوميغا-3.",
+        weights: [
+          { label: "100غ", price: 15000 },
+          { label: "250غ", price: 35000 },
+          { label: "500غ", price: 68000 }
+        ]
+      },
+      {
+        id: 10, name: "بذور الكتان", cat: "البذور", icon: "🌱", tag: "",
+        desc: "بذور كتان نظيفة ومنتقاة بعناية.",
+        weights: [
+          { label: "250غ", price: 16000 },
+          { label: "500غ", price: 30000 }
+        ]
+      }
+      // لإضافة البن لاحقاً، انسخ أحد الكائنات أعلاه وألصقه هنا مع تغيير الاسم والقسم والأسعار
+    ];
+
+    let activeCat = "الكل";
+    let searchTerm = "";
+    let cart = [];
+
+    const grid = document.getElementById("productsGrid");
+    const catBtns = document.querySelectorAll(".cat-btn");
+    const searchInput = document.getElementById("searchInput");
+
+    function formatPrice(num) {
+      return num.toLocaleString("en-US") + " ل.س";
+    }
+
+    function renderProducts() {
+      const filtered = products.filter(p => {
+        const matchCat = activeCat === "الكل" || p.cat === activeCat;
+        const matchSearch = p.name.includes(searchTerm) || p.desc.includes(searchTerm);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(p => {
+        const options = p.weights.map((w, i) =>
+          `<option value="${i}">${w.label} - ${formatPrice(w.price)}</option>`
+        ).join("");
+
+        return `
+          <div class="card">
+            <div class="card-top">
+              ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
+              <span>${p.icon}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${p.name}</div>
+              <div class="card-desc">${p.desc}</div>
+              <select class="weight-select" id="w-${p.id}" onchange="updateCardPrice(${p.id})">
+                ${options}
+              </select>
+              <div class="price-row">
+                <span class="price" id="price-${p.id}">${formatPrice(p.weights[0].price)}</span>
+              </div>
+              <button class="add-btn" onclick="addToCart(${p.id})">+ إضافة للسلة</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateCardPrice(id) {
+      const p = products.find(x => x.id === id);
+      const idx = document.getElementById(`w-${id}`).value;
+      document.getElementById(`price-${id}`).textContent = formatPrice(p.weights[idx].price);
+    }
+
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      const idx = document.getElementById(`w-${id}`).value;
+      const w = p.weights[idx];
+      const key = `${id}-${w.label}`;
+
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key, id: p.id, name: p.name, weight: w.label, price: w.price, qty: 1
+        });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(key, delta) {
+      const item = cart.find(x => x.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(x => x.key !== key);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      document.getElementById("cartCount").textContent =
+        count === 0 ? "السلة فارغة (0 منتجات)" : `عدد القطع في السلة: ${count}`;
+      document.getElementById("cartTotal").textContent = formatPrice(total);
+      document.getElementById("modalTotal").textContent = formatPrice(total);
+
+      const container = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="empty-msg">سلتك فارغة حالياً، أضف بعض المنتجات للطلب.</div>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="item-info">
+            <h4>${item.name} (${item.weight})</h4>
+            <span>${formatPrice(item.price)} للقطعة</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
+            <strong>${item.qty}</strong>
+            <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // الأحداث
+    catBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        catBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim();
+      renderProducts();
+    });
+
+    const modal = document.getElementById("cartModal");
+    document.getElementById("openCartBtn").onclick = () => modal.classList.add("show");
+    document.getElementById("closeCartBtn").onclick = () => modal.classList.remove("show");
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("show"); });
+
+    // إرسال الطلب عبر واتساب
+    document.getElementById("sendWhatsappBtn").onclick = () => {
+      if (cart.length === 0) {
+        alert("الرجاء إضافة منتج واحد على الأقل إلى السلة.");
+        return;
+      }
+      const name = document.getElementById("customerName").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+
+      if (!name || !address) {
+        alert("الرجاء كتابة الاسم والمنطقة لإتمام الطلب.");
+        return;
+      }
+
+      let msg = `مرحباً، أرغب بطلب المنتجات التالية من متجر البشير:\n\n`;
+      cart.forEach((item, idx) => {
+        msg += `${idx + 1}. ${item.name} (${item.weight}) × ${item.qty} = ${formatPrice(item.price * item.qty)}\n`;
+      });
+
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      msg += `\nمجموع المنتجات: ${formatPrice(total)}`;
+      msg += `\nالتوصيل: يُحدد حسب المنطقة`;
+      msg += `\n\nالاسم: ${name}`;
+      msg += `\nالمنطقة/العنوان: ${address}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    };
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
