@@ -783,6 +783,7 @@
       msg += `\nالتوصيل: يُحدد حسب المنطقة`;
       msg += `\n\nالاسم: ${name}`;
       msg += `\nالمنطقة/العنوان: ${address}` + (window.customerLocationUrl ? `\nالموقع على الخريطة: ${window.customerLocationUrl}` : "");
+      
 const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 window.open(url, "_blank");
 });
