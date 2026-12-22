@@ -609,18 +609,8 @@
               <div class="card-desc">${p.desc}</div>
               <select class="weight-select" id="w-${p.id}" onchange="updateCardPrice(${p.id})">
                 ${options}
-              </select>             <div style="margin-top:8px; background:#f9f7f2; padding:8px; border-radius:8px; border:1px dashed #8c5a32;">
-              <label style="font-size:12px; font-weight:bold; display:block; margin-bottom:4px;">أو طلب بمبلغ محدد (ل.س جديدة):</label>
-              <input
-                type="number"
-                id="customPrice-${p.id}"
-                min="50"
-                placeholder="أدخل المبلغ (أقل قيمة 50 ل.س جديدة)"
-                oninput="updateCustomWeight(${p.id})"
-                style="width:100%; padding:6px; border:1px solid #ccc; border-radius:6px; font-size:13px;"
-              />
-              <div id="customWeight-${p.id}" style="font-size:12px; color:#2f5d3a; margin-top:4px; font-weight:bold;"></div>
-            </div>
+              </select>             ${p.cat !== "المعلبات" ? `<div style="margin-top:8px;"><label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">أو طلب بمبلغ محدد (ل.س جديدة):</label><input type="number" id="customPrice-${p.id}" min="50" placeholder="أدخل المبلغ (أقل قيمة 50 ل.س جديدة)" oninput="updateCustomWeight(${p.id})" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;" /><div id="customWeight-${p.id}" style="font-size:12px;color:#555;margin-top:4px;"></div></div>` : ""}
+              
             
               <div class="price-row">
                 <span class="price" id="price-${p.id}">${formatPrice(p.weights[0].price)}</span>
