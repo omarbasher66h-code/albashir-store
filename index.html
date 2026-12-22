@@ -769,18 +769,19 @@
       const address = document.getElementById("customerAddress").value.trim();
 
       if (!name || !address) {
-        alert("الرجاء كتابة الاسم والمنطقة لإتمام الطلب.");
-        return;
-      }
+  alert("الرجاء كتابة الاسم والمنطقة لإتمام الطلب");
+  return;
+}
 
-      let msg = `مرحباً، أرغب بطلب المنتجات التالية من متجر البشير:\n\n`;
-      cart.forEach((item, idx) => {
-        msg += `${idx + 1}. ${item.name} (${item.weight}) × ${item.qty} = ${formatPrice(item.price * item.qty)}\n`;
-      });
+let msg = "مرحباً، أرغب بطلب المنتجات التالية من متجر البشير\n\n";
+cart.forEach((item, idx) => {
+  msg += `${idx + 1}. ${item.name} (${item.weight}) × ${item.qty} = ${formatPrice(item.price * item.qty)}\n`;
+});
 
 const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
 msg += "\nمجموع المنتجات: " + formatPrice(total);
 msg += "\nالتوصيل: يحدد حسب المنطقة";
+      
 msg += "\n\nالاسم: " + name;
 msg += "\nالمنطقة/العنوان: " + address;
 if (window.customerLocationUrl) {
