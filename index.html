@@ -787,10 +787,26 @@ const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 window.open(url, "_blank");
 });
 window.customerLocationUrl = "";
-function getLocation() { const s = document.getElementById("locStatus"); if (!navigator.geolocation) { if (s) s.textContent = "المتصفح لا يدعم الموقع."; return; } if (s) s.textContent = "جاري التحديد..."; navigator.geolocation.getCurrentPosition((p) => { window.customerLocationUrl = `https://www.google.com/maps?q=${p.coords.latitude},${p.coords.longitude}`; if (s) s.textContent = "✅ تم تحديد الموقع."; }, () => { if (s) s.textContent = "تعذّر التحديد، فعّل GPS."; }); }
-    
+function getLocation() {
+  const s = document.getElementById("locStatus");
+  if (!navigator.geolocation) {
+    if (s) s.textContent = "المتصفح لا يدعم الموقع";
+    return;
+  }
+  if (s) s.textContent = "جاري التحديد...";
+  navigator.geolocation.getCurrentPosition(
+    (p) => {
+      window.customerLocationUrl = `https://www.google.com/maps?q=${p.coords.latitude},${p.coords.longitude}`;
+      if (s) s.textContent = "✅ تم تحديد الموقع";
+    },
+    () => {
+      if (s) s.textContent = "تعذر التحديد، فعّل GPS.";
+    }
+  );
+}
 
-    renderProducts();
+renderProducts();
+    
     updateCartUI();
   </script>
 </body>
