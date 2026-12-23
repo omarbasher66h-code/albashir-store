@@ -762,53 +762,56 @@
     // إرسال الطلب عبر واتساب
     document.getElementById("sendWhatsappBtn").onclick = () => {
       if (cart.length === 0) {
-        alert("الرجاء إضافة منتج واحد على الأقل إلى السلة");
+                alert("الرجاء إضافة منتج واحد على الأقل إلى السلة");
         return;
       }
+
       const name = document.getElementById("customerName").value.trim();
       const address = document.getElementById("customerAddress").value.trim();
 
       if (!name || !address) {
-alert("الرجاء كتابة الاسم والمنطقة لإتمام الطلب");
-  return;
-}
-let msg = "مرحباً، أريد طلب المنتجات التالية من متجر البشير:\n";
-cart.forEach((item, idx) => {
-  msg += `${idx + 1}. ${item.name} (${item.weight}) × ${item.qty} = ${formatPrice(item.price * item.qty)}\n`;
-});
+        alert("الرجاء كتابة الاسم والمنطقة لإتمام الطلب");
+        return;
+      }
 
-const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-msg += "\nمجموع المنتجات: " + formatPrice(total);
- msg += "\nمجموع المنتجات: " + formatPrice(total);
-msg += "\n\nالاسم: " + name;
-msg += "\nالمنطقة/العنوان: " + address;
-if (window.customerLocationUrl) {
-  msg += "\nالموقع على الخريطة: " + window.customerLocationUrl;
-}
-const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
-window.open(url, "_blank");
-      
-});
-window.customerLocationUrl = "";
-function getLocation() {
-  const s = document.getElementById("locStatus");
-  if (!navigator.geolocation) {
-    if (s) s.textContent = "المتصفح لا يدعم الموقع";
-    return;
-  }
-  navigator.geolocation.getCurrentPosition(
-    (p) => {
-      window.customerLocationUrl = "https://www.google.com/maps?q=" + p.coords.latitude + "," + p.coords.longitude;
-      if (s) s.textContent = "✅ تم تحديد الموقع";
-    },
-    () => {
-      if (s) s.textContent = "تعذر التحديد، فعّل GPS.";
+      let msg = "مرحباً، أريد طلب المنتجات التالية من متجر البشير:\n";
+      cart.forEach((item, idx) => {
+        msg += `${idx + 1}. ${item.name} (${item.weight}) × ${item.qty} = ${formatPrice(item.price * item.qty)}\n`;
+      });
+
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      msg += "\nمجموع المنتجات: " + formatPrice(total);
+      msg += "\nالتوصيل: يحدد حسب المنطقة";
+      msg += "\n\nالاسم: " + name;
+      msg += "\nالمنطقة/العنوان: " + address;
+
+      if (window.customerLocationUrl) {
+        msg += "\nالموقع على الخريطة: " + window.customerLocationUrl;
+      }
+
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+    });
+
+    window.customerLocationUrl = "";
+    function getLocation() {
+      const s = document.getElementById("locStatus");
+      if (!navigator.geolocation) {
+        if (s) s.textContent = "المتصفح لا يدعم الموقع";
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (p) => {
+          window.customerLocationUrl = "https://www.google.com/maps?q=" + p.coords.latitude + "," + p.coords.longitude;
+          if (s) s.textContent = "تم تحديد الموقع ✅";
+        },
+        () => {
+          if (s) s.textContent = "تعذر التحديد، فعّل GPS.";
+        }
+      );
     }
-  );
-}
 
-renderProducts();
-    
+    renderProducts();
     updateCartUI();
   </script>
 </body>
