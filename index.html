@@ -118,6 +118,26 @@
       background: #fafafa;
       color: var(--text);
     }
+    .custom-box {
+      background: #f6f4ef;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .custom-box label { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .custom-box input {
+      width: 100%;
+      padding: 5px 7px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      background: #fff;
+      outline: none;
+    }
+    .custom-hint { font-size: 10.5px; min-height: 14px; }
     .price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; }
     .price { font-size: 14px; font-weight: 800; color: var(--primary); }
     .add-btn {
@@ -215,7 +235,7 @@
       <button class="cat-btn" data-cat="الأعشاب">الأعشاب</button>
       <button class="cat-btn" data-cat="البذور">البذور</button>
       <button class="cat-btn" data-cat="البهارات المطحونة والمنكهات">البهارات المطحونة والمنكهات</button>
-      <button class="cat-btn" data-cat="العطيات">العطيات</button>
+      <button class="cat-btn" data-cat="المعلبات">المعلبات</button>
     </div>
 
     <div class="grid" id="productsGrid"></div>
@@ -257,29 +277,30 @@
 
   <script>
     const WHATSAPP_NUMBER = "963952841467";
+    const MIN_CUSTOM_PRICE = 50;
         const products = [
-      { id: 1, name: "هيل أخضر حب", cat: "البهارات", icon: "🌿", image: "efab6d6a9018c980501cae55f63226.jpg", tag: "الأكثر طلباً", desc: "حبوب هيل كاملة منتقاة بعناية ورائحة عطرية قوية", weights: [
+      { id: 1, name: "هيل أخضر حب", cat: "البهارات", icon: "🌿", image: "efa8a6d8a901dc3005861cae59f83228.jpg", tag: "الأكثر طلباً", desc: "حبوب هيل كاملة منتقاة بعناية ورائحة عطرية قوية", weights: [
         { label: "100غ", price: 400 }, { label: "250غ", price: 1000 }, { label: "500غ", price: 2000 }, { label: "1 كغ", price: 4000 }
       ]},
-      { id: 2, name: "كمون حب بلدي", cat: "البهارات", image: "IMG_20261219_120922.jpg", desc: "كمون كامل غير مطحون مثالي للطبخ اليومي", weights: [
+      { id: 2, name: "كمون حب بلدي", cat: "البهارات", image: "IMG_20261219_120022.jpg", desc: "كمون كامل غير مطحون مثالي للطبخ اليومي", weights: [
         { label: "100غ", price: 75 }, { label: "250غ", price: 188 }, { label: "500غ", price: 375 }, { label: "1 كغ", price: 750 }
       ]},
-      { id: 3, name: "فلفل أسود حب", cat: "البهارات", image: "3d70f2f96c787e2e14776bb53b1e61f6.jpg", desc: "فلفل أسود كامل طازج وعالي الجودة", weights: [
+      { id: 3, name: "فلفل أسود حب", cat: "البهارات", image: "3d78f3f98c787e2e1d776bb68b1e61f6.jpg", desc: "فلفل أسود كامل طازج وعالي الجودة", weights: [
         { label: "100غ", price: 140 }, { label: "250غ", price: 350 }, { label: "500غ", price: 700 }, { label: "1 كغ", price: 1400 }
       ]},
-      { id: 4, name: "قرنفل (مسمار)", cat: "البهارات", image: "feeb6c695c331c27f8e700fe25c27084.jpg", desc: "أعواد قرنفل كاملة ذات نكهة قوية", weights: [
+      { id: 4, name: "قرنفل (مسمار)", cat: "البهارات", image: "feeb6c695c331c27f8e700fe25c27884.jpg", desc: "أعواد قرنفل كاملة ذات نكهة قوية", weights: [
         { label: "100غ", price: 200 }, { label: "250غ", price: 500 }, { label: "500غ", price: 1000 }, { label: "1 كغ", price: 2000 }
       ]},
-      { id: 5, name: "أعواد قرفة (دارسين)", cat: "البهارات", image: "24014f2a263a9f304ccd86048e426b1e.jpg", desc: "أعواد قرفة طبيعية مناسبة للطبخ والمشروبات", weights: [
+      { id: 5, name: "أعواد قرفة (دارسين)", cat: "البهارات", image: "24614f2a263a9f894cd8d6040a428b1e.jpg", desc: "أعواد قرفة طبيعية مناسبة للطبخ والمشروبات", weights: [
         { label: "100غ", price: 70 }, { label: "250غ", price: 175 }, { label: "500غ", price: 350 }, { label: "1 كغ", price: 700 }
       ]},
-      { id: 6, name: "كركديه أحمر طبيعي", cat: "الأعشاب", image: "a761f452330dd9540e202644abd227570.jpg", desc: "أزهار كركديه كاملة محببة للمشروبات الباردة والساخنة", weights: [
+      { id: 6, name: "كركديه أحمر طبيعي", cat: "الأعشاب", image: "a761f453388d9548c382644abd337570.jpg", desc: "أزهار كركديه كاملة محببة للمشروبات الباردة والساخنة", weights: [
         { label: "100غ", price: 85 }, { label: "250غ", price: 212 }, { label: "500غ", price: 425 }, { label: "1 كغ", price: 850 }
       ]},
-      { id: 9, name: "بذور الشيا", cat: "البذور", image: "01c6191032ef7a2273080c1087e333d.jpg", desc: "بذور شيا طبيعية غنية بالألياف وأوميغا-3", weights: [
+      { id: 9, name: "بذور الشيا", cat: "البذور", image: "61c6231032ef7a227308b0c108fe333d.jpg", desc: "بذور شيا طبيعية غنية بالألياف وأوميغا-3", weights: [
         { label: "100غ", price: 100 }, { label: "250غ", price: 250 }, { label: "500غ", price: 500 }, { label: "1 كغ", price: 1000 }
       ]},
-      { id: 10, name: "بذور الكتان", cat: "البذور", image: "14f697be8cca7eb5e3e05a2bd4c088494.jpg", desc: "بذور كتان طبيعية كاملة عالية الجودة", weights: [
+      { id: 10, name: "بذور الكتان", cat: "البذور", image: "14f6976ebcca7ebe3e05a2ed4c088494.jpg", desc: "بذور كتان طبيعية كاملة عالية الجودة", weights: [
         { label: "100غ", price: 125 }, { label: "250غ", price: 313 }, { label: "500غ", price: 625 }, { label: "1 كغ", price: 1250 }
       ]},
       { id: 11, name: "كزبرة مطحونة", cat: "البهارات المطحونة والمنكهات", image: "IMG_20261222_152121.jpg", desc: "كزبرة مطحونة ذات نكهة زكية وغنية", weights: [
@@ -288,34 +309,34 @@
       { id: 12, name: "ثوم بودرة", cat: "البهارات المطحونة والمنكهات", image: "IMG_20261219_115511.jpg", desc: "ثوم مجفف ومطحون ناعم بنكهة قوية وطبيعية", weights: [
         { label: "100غ", price: 75 }, { label: "250غ", price: 188 }, { label: "500غ", price: 375 }, { label: "1 كغ", price: 750 }
       ]},
-      { id: 13, name: "سمنة بلد", cat: "العطيات", image: "IMG_20261222_171408.jpg", desc: "سمنة بلد بعبوات جاهزة (1 كغ و 2 كغ)", weights: [
+      { id: 13, name: "سمنة بلد", cat: "المعلبات", image: "IMG_20261222_171408.jpg", desc: "سمنة بلد بعبوات جاهزة (1 كغ و 2 كغ)", weights: [
         { label: "1 كغ", price: 375 }, { label: "2 كغ", price: 700 }
       ]},
-      { id: 14, name: "زيت نباتي", cat: "العطيات", image: "IMG_20261222_171429.jpg", desc: "زيت نباتي بعبوات جاهزة (1 لتر و 4 لتر)", weights: [
+      { id: 14, name: "زيت نباتي", cat: "المعلبات", image: "IMG_20261222_171429.jpg", desc: "زيت نباتي بعبوات جاهزة (1 لتر و 4 لتر)", weights: [
         { label: "1 لتر", price: 275 }, { label: "4 لتر", price: 1125 }
       ]},
-      { id: 15, name: "كاتشب الزير - حار", cat: "العطيات", image: "IMG_20261222_171454.jpg", desc: "كاتشب الزير حار بوزن 350 غ", weights: [
+      { id: 15, name: "كاتشب الزير - حار", cat: "المعلبات", image: "IMG_20261222_171454.jpg", desc: "كاتشب الزير حار بوزن 350 غ", weights: [
         { label: "350 غ", price: 170 }
       ]},
-      { id: 16, name: "كاتشب الزير - حلو", cat: "العطيات", image: "IMG_20261222_171454.jpg", desc: "كاتشب الزير حلو بوزن 350 غ", weights: [
+      { id: 16, name: "كاتشب الزير - حلو", cat: "المعلبات", image: "IMG_20261222_171454.jpg", desc: "كاتشب الزير حلو بوزن 350 غ", weights: [
         { label: "350 غ", price: 170 }
       ]},
-      { id: 17, name: "مايونيز الزير", cat: "العطيات", image: "IMG_20261222_171554.jpg", desc: "مايونيز الزير بوزن 350 غ", weights: [
+      { id: 17, name: "مايونيز الزير", cat: "المعلبات", image: "IMG_20261222_171534.jpg", desc: "مايونيز الزير بوزن 350 غ", weights: [
         { label: "350 غ", price: 200 }
       ]},
-      { id: 18, name: "زيت زيتون فتال", cat: "العطيات", image: "IMG_20261222_171628.jpg", desc: "زيت زيتون فتال بعبوات جاهزة (1 لتر و 2 لتر)", weights: [
+      { id: 18, name: "زيت زيتون فتال", cat: "المعلبات", image: "IMG_20261222_171626.jpg", desc: "زيت زيتون فتال بعبوات جاهزة (1 لتر و 2 لتر)", weights: [
         { label: "1 لتر", price: 800 }, { label: "2 لتر", price: 1550 }
       ]},
-      { id: 19, name: "طحينة عين شمس", cat: "العطيات", image: "IMG_20261222_171708.jpg", desc: "طحينة عين شمس بعبوات جاهزة (250 غ و 500 غ)", weights: [
+      { id: 19, name: "طحينة عين شمس", cat: "المعلبات", image: "IMG_20261222_171708.jpg", desc: "طحينة عين شمس بعبوات جاهزة (250 غ و 500 غ)", weights: [
         { label: "250 غ", price: 175 }, { label: "500 غ", price: 300 }
       ]},
-      { id: 20, name: "شاي ليبتون", cat: "العطيات", image: "IMG_20261222_171748.jpg", desc: "شاي ليبتون بعبوات جاهزة (100 غ و 200 غ و 450 غ)", weights: [
+      { id: 20, name: "شاي ليبتون", cat: "المعلبات", image: "IMG_20261222_171748.jpg", desc: "شاي ليبتون بعبوات جاهزة (100 غ و 200 غ و 450 غ)", weights: [
         { label: "100 غ", price: 175 }, { label: "200 غ", price: 340 }, { label: "450 غ", price: 700 }
       ]},
-      { id: 21, name: "شاي ليبتون ظروف", cat: "العطيات", image: "IMG_20261222_172048.jpg", desc: "شاي ليبتون ظروف 112 ظرف", weights: [
+      { id: 21, name: "شاي ليبتون ظروف", cat: "المعلبات", image: "IMG_20261222_172340.jpg", desc: "شاي ليبتون ظروف 112 ظرف", weights: [
         { label: "112 ظرف", price: 325 }
       ]},
-      { id: 22, name: "شاي كورنيش", cat: "العطيات", image: "IMG_20261222_172230.jpg", desc: "شاي كورنيش بوزن 450 غ", weights: [
+      { id: 22, name: "شاي كورنيش", cat: "المعلبات", image: "IMG_20261222_172230.jpg", desc: "شاي كورنيش بوزن 450 غ", weights: [
         { label: "450 غ", price: 650 }
       ]}
     ];
@@ -332,6 +353,10 @@
       return Number(num || 0).toLocaleString("en-US") + " ل.س";
     }
 
+    function isCanned(p) {
+      return p.cat === "المعلبات";
+    }
+
     function renderProducts() {
       const filtered = products.filter(p => {
         const matchCat = activeCat === "الكل" || p.cat === activeCat;
@@ -343,6 +368,14 @@
         const options = p.weights.map((w, i) =>
           `<option value="${i}">${w.label} - ${formatPrice(w.price)}</option>`
         ).join("");
+
+        const customSection = isCanned(p) ? "" : `
+          <div class="custom-box">
+            <label>أو اكتب السعر المطلوب (أقل شيء ${MIN_CUSTOM_PRICE} ل.س)</label>
+            <input type="number" min="${MIN_CUSTOM_PRICE}" step="5" id="customPrice-${p.id}" placeholder="مثال: 100" oninput="updateCustomWeight(${p.id})" />
+            <div class="custom-hint" id="customWeight-${p.id}"></div>
+          </div>
+        `;
 
         return `
           <div class="card">
@@ -359,6 +392,7 @@
               <select class="weight-select" id="w-${p.id}" onchange="updateCardPrice(${p.id})">
                 ${options}
               </select>
+              ${customSection}
               <div class="price-row">
                 <span class="price" id="price-${p.id}">${formatPrice(p.weights[0].price)}</span>
               </div>
@@ -375,8 +409,54 @@
       document.getElementById(`price-${id}`).textContent = formatPrice(p.weights[idx].price);
     }
 
+    function updateCustomWeight(id) {
+      const p = products.find(x => x.id === id);
+      const input = document.getElementById(`customPrice-${id}`);
+      const hint = document.getElementById(`customWeight-${id}`);
+      if (!input || !hint) return;
+      const val = parseFloat(input.value);
+      if (!val) {
+        hint.textContent = "";
+        return;
+      }
+      if (val < MIN_CUSTOM_PRICE) {
+        hint.style.color = "#c0392b";
+        hint.textContent = `أقل قيمة للطلب المخصص ${MIN_CUSTOM_PRICE} ل.س`;
+        return;
+      }
+      const baseGrams = parseFloat(p.weights[0].label) || 100;
+      const pricePerGram = p.weights[0].price / baseGrams;
+      const estGrams = Math.round(val / pricePerGram);
+      hint.style.color = "#2f5d3a";
+      hint.textContent = `الوزن التقريبي: ~${estGrams} غ`;
+    }
+
     function addToCart(id) {
       const p = products.find(x => x.id === id);
+      const customInput = !isCanned(p) ? document.getElementById(`customPrice-${id}`) : null;
+      const customVal = customInput && customInput.value.trim() !== "" ? parseFloat(customInput.value) : NaN;
+
+      if (customInput && customInput.value.trim() !== "") {
+        if (isNaN(customVal) || customVal < MIN_CUSTOM_PRICE) {
+          alert(`أقل قيمة للطلب المخصص هي ${MIN_CUSTOM_PRICE} ل.س جديدة`);
+          return;
+        }
+        const baseGrams = parseFloat(p.weights[0].label) || 100;
+        const pricePerGram = p.weights[0].price / baseGrams;
+        const estGrams = Math.round(customVal / pricePerGram);
+        const key = `${id}-custom-${customVal}`;
+        const existing = cart.find(item => item.key === key);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ key, id: p.id, name: p.name, weight: `~${estGrams} غ (مخصص)`, price: customVal, qty: 1 });
+        }
+        customInput.value = "";
+        updateCustomWeight(id);
+        updateCartUI();
+        return;
+      }
+
       const idx = Number(document.getElementById(`w-${id}`).value || 0);
       const w = p.weights[idx];
       const key = `${id}-${w.label}`;
