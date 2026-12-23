@@ -762,26 +762,24 @@
     // إرسال الطلب عبر واتساب
     document.getElementById("sendWhatsappBtn").onclick = () => {
       if (cart.length === 0) {
-        alert("الرجاء إضافة منتج واحد على الأقل إلى السلة.");
+        alert("الرجاء إضافة منتج واحد على الأقل إلى السلة");
         return;
       }
       const name = document.getElementById("customerName").value.trim();
       const address = document.getElementById("customerAddress").value.trim();
 
       if (!name || !address) {
-  alert("الرجاء كتابة الاسم والمنطقة لإتمام الطلب");
+alert("الرجاء كتابة الاسم والمنطقة لإتمام الطلب");
   return;
 }
-
-let msg = "مرحباً، أرغب بطلب المنتجات التالية من متجر البشير\n\n";
+let msg = "مرحباً، أريد طلب المنتجات التالية من متجر البشير:\n";
 cart.forEach((item, idx) => {
   msg += `${idx + 1}. ${item.name} (${item.weight}) × ${item.qty} = ${formatPrice(item.price * item.qty)}\n`;
 });
 
 const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
 msg += "\nمجموع المنتجات: " + formatPrice(total);
-msg += "\nالتوصيل: يحدد حسب المنطقة";
-      
+ msg += "\nمجموع المنتجات: " + formatPrice(total);
 msg += "\n\nالاسم: " + name;
 msg += "\nالمنطقة/العنوان: " + address;
 if (window.customerLocationUrl) {
