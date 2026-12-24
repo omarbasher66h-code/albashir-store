@@ -368,8 +368,8 @@
     }
 
     function isCanned(p) {
-      return p.cat === "المعلبات";
-    }
+      return p.cat === "المعلبات"  || p.id === 24
+      ;}
 
     function renderProducts() {
       const filtered = products.filter(p => {
